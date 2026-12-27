@@ -1,0 +1,716 @@
+[
+ {
+  "name": "Yoga",
+  "place": "indoor",
+  "age_group": "young",
+  "original_level": "low",
+  "duration": "20 mins",
+  "steps": [
+   "Start in mountain pose",
+   "Gentle spinal twists",
+   "Downward dog (30 sec)",
+   "Child's pose finish"
+  ],
+  "video": "https://youtu.be/zLhyXg0hlUI?si=03T75AIOr0DjKw4Q"
+ },
+ {
+  "name": "Resistance Band Training",
+  "place": "indoor",
+  "age_group": "young",
+  "original_level": "low",
+  "duration": "25 mins",
+  "steps": [
+   "Secure band under feet",
+   "Bicep curls (3x12)",
+   "Lateral raises",
+   "Chest opener stretches"
+  ],
+  "video": "https://youtu.be/cQWk9X2d3x8?si=pBG-iewJgY2Uy7y1M"
+ },
+ {
+  "name": "Bodyweight Circuit",
+  "place": "indoor",
+  "age_group": "young",
+  "original_level": "low",
+  "duration": "30 mins",
+  "steps": [
+   "3 rounds: 10 squats",
+   "8 knee push-ups",
+   "12 lunges",
+   "30s plank"
+  ],
+  "video": "https://youtu.be/JCHCH7ig864?si=9L5NocLQajScd9wV"
+ },
+ {
+  "name": "Brisk Walking",
+  "place": "outdoor",
+  "age_group": "young",
+  "original_level": "low",
+  "duration": "30 mins",
+  "steps": [
+   "3-4 mph pace",
+   "Swing arms naturally",
+   "Proper footwear",
+   "Stay hydrated"
+  ],
+  "video": "https://youtu.be/FILCMapAYqM?si=BRe7ir3Y3v6i0bVc"
+ },
+ {
+  "name": "Cycling",
+  "place": "outdoor",
+  "age_group": "young",
+  "original_level": "low",
+  "duration": "40 mins",
+  "steps": [
+   "Adjust seat height",
+   "Steady cadence",
+   "Low resistance",
+   "5min cool down"
+  ],
+  "video": null
+ },
+ {
+  "name": "Swimming",
+  "place": "outdoor",
+  "age_group": "young",
+  "original_level": "low",
+  "duration": "25 mins",
+  "steps": [
+   "Warm-up laps",
+   "Alternate strokes",
+   "Kickboard drills",
+   "Cool down"
+  ],
+  "video": null
+ },
+ {
+  "name": "Chair Yoga",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "low",
+  "duration": "15 mins",
+  "steps": [
+   "Seated cat-cow",
+   "Overhead stretches",
+   "Forward bend",
+   "Spinal twists"
+  ],
+  "video": "https://youtu.be/ihcBeW0eMWc?si=Kxe0QOhcNlakjcPS"
+ },
+ {
+  "name": "Light Weights",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "low",
+  "duration": "20 mins",
+  "steps": [
+   "Bicep curls (2kg)",
+   "Overhead press",
+   "Lateral raises",
+   "Tricep extensions"
+  ],
+  "video": "https://youtu.be/ePylP2XmNRs?si=Cpblz91ElwCQX33v"
+ },
+ {
+  "name": "Indoor Cycling",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "low",
+  "duration": "25 mins",
+  "steps": [
+   "5min warm-up",
+   "Interval training",
+   "60-70 RPM",
+   "Cool down"
+  ],
+  "video": null
+ },
+ {
+  "name": "Nature Walk",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "low",
+  "duration": "35 mins",
+  "steps": [
+   "Scenic route",
+   "Steady pace",
+   "Deep breathing",
+   "Stretch breaks"
+  ],
+  "video": null
+ },
+ {
+  "name": "Golf",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "low",
+  "duration": "9 holes",
+  "steps": [
+   "Push cart use",
+   "Smooth swings",
+   "Walk between holes",
+   "Hydrate"
+  ],
+  "video": null
+ },
+ {
+  "name": "Tai Chi",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "low",
+  "duration": "20 mins",
+  "steps": [
+   "Follow instructor",
+   "Balance focus",
+   "Slow movements",
+   "Deep breathing"
+  ],
+  "video": "https://youtu.be/ASlJ_ci_G5Y?si=dqvM-vJVLDxp5MWv"
+ },
+ {
+  "name": "Seated Leg Lifts",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "low",
+  "duration": "10 mins",
+  "steps": [
+   "Upright posture",
+   "Alternate legs",
+   "5sec holds",
+   "10 reps/side"
+  ],
+  "video": "https://youtu.be/fAhHS10FDPU?si=BWuUbEeXdLVbgqg6"
+ },
+ {
+  "name": "Arm Circles",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "low",
+  "duration": "8 mins",
+  "steps": [
+   "Stand shoulder-width",
+   "Forward circles",
+   "Reverse direction",
+   "1min/side"
+  ],
+  "video": "https://youtu.be/UVMEnIaY8aU?si=ewWX2vJzVACn-NKC"
+ },
+ {
+  "name": "Breathing Exercises",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "low",
+  "duration": "10 mins",
+  "steps": [
+   "4-2-6 breathing",
+   "Diaphragmatic focus",
+   "Comfortable seat",
+   "Relaxation"
+  ],
+  "video": "https://youtu.be/ORJ75RUmCk8?si=evC6u9thjh7xpLTPQ"
+ },
+ {
+  "name": "Park Walk",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "low",
+  "duration": "20 mins",
+  "steps": [
+   "2-3 mph pace",
+   "Use walking aid",
+   "Bench rests",
+   "Enjoy nature"
+  ],
+  "video": null
+ },
+ {
+  "name": "Gardening",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "low",
+  "duration": "30 mins",
+  "steps": [
+   "Ergonomic tools",
+   "Alternate tasks",
+   "Knee protection",
+   "Frequent breaks"
+  ],
+  "video": null
+ },
+ {
+  "name": "Stretching",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "low",
+  "duration": "15 mins",
+  "steps": [
+   "Neck rotations",
+   "Shoulder rolls",
+   "Calf stretches",
+   "Seated forward bend"
+  ],
+  "video": "https://youtu.be/sTANio_2E0Q"
+ },
+ {
+  "name": "HIIT Workout",
+  "place": "indoor",
+  "age_group": "young",
+  "original_level": "normal",
+  "duration": "20 mins",
+  "steps": [
+   "Dynamic warm-up",
+   "30s sprints",
+   "1min recovery",
+   "8 cycles"
+  ],
+  "video": "https://youtu.be/OpSyWP7OL6s?si=LDdY55sCuGbBzasv"
+ },
+ {
+  "name": "Weight Training",
+  "place": "indoor",
+  "age_group": "young",
+  "original_level": "normal",
+  "duration": "30 mins",
+  "steps": [
+   "Barbell squats",
+   "Bench press",
+   "Deadlifts",
+   "Cool down"
+  ],
+  "video": "https://youtu.be/dix6n1ZfSKY?si=5zLjVmcxOtVYNXoq"
+ },
+ {
+  "name": "Dance Aerobics",
+  "place": "indoor",
+  "age_group": "young",
+  "original_level": "normal",
+  "duration": "25 mins",
+  "steps": [
+   "Follow routine",
+   "Low-impact moves",
+   "Moderate intensity",
+   "Hydrate"
+  ],
+  "video": "https://youtu.be/7TLk7pscICk"
+ },
+ {
+  "name": "Jogging",
+  "place": "outdoor",
+  "age_group": "young",
+  "original_level": "normal",
+  "duration": "30 mins",
+  "steps": [
+   "5min warm-up",
+   "5mph pace",
+   "Even terrain",
+   "Cool down"
+  ],
+  "video": "https://youtu.be/eSWG7XBrBBo?si=eJLJGv371HONTKjY"
+ },
+ {
+  "name": "Cycling",
+  "place": "outdoor",
+  "age_group": "young",
+  "original_level": "normal",
+  "duration": "45 mins",
+  "steps": [
+   "Hill intervals",
+   "60-80 RPM",
+   "Heart rate monitor",
+   "Hydrate"
+  ],
+  "video": "https://youtu.be/oA6GaMyU_uU?si=e-_5laZBHRznbNpO"
+ },
+ {
+  "name": "Sports Drills",
+  "place": "outdoor",
+  "age_group": "young",
+  "original_level": "normal",
+  "duration": "40 mins",
+  "steps": [
+   "Agility ladder",
+   "Cone sprints",
+   "Plyometrics",
+   "Stretching"
+  ],
+  "video": null
+ },
+ {
+  "name": "Treadmill",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "normal",
+  "duration": "30 mins",
+  "steps": [
+   "Incline intervals",
+   "Speed variations",
+   "3-5% incline",
+   "Cool down"
+  ],
+  "video": "https://youtube.com/shorts/W7JQizdRjDc?si=RlFdxLBs_lXns9cK"
+ },
+ {
+  "name": "Circuit Training",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "normal",
+  "duration": "35 mins",
+  "steps": [
+   "5 stations",
+   "Bodyweight exercises",
+   "30s rests",
+   "3 rounds"
+  ],
+  "video": null
+ },
+ {
+  "name": "Yoga",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "normal",
+  "duration": "25 mins",
+  "steps": [
+   "Vinyasa flow",
+   "30s holds",
+   "Breath focus",
+   "Savasana"
+  ],
+  "video": "https://youtu.be/VaoV1PrYft4"
+ },
+ {
+  "name": "Hiking",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "normal",
+  "duration": "60 mins",
+  "steps": [
+   "Moderate trail",
+   "Trekking poles",
+   "3mph pace",
+   "Breaks"
+  ],
+  "video": "https://youtu.be/bdNlv0MimJI?si=sL2FRbNKoXVbntDX"
+ },
+ {
+  "name": "Tennis",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "normal",
+  "duration": "45 mins",
+  "steps": [
+   "Footwork focus",
+   "Serve practice",
+   "Moderate rallies",
+   "Hydrate"
+  ],
+  "video": "https://youtube.com/shorts/dIptTnc5pMU?si=bKHJ2U3gwT2Kb1Bo"
+ },
+ {
+  "name": "Swimming",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "normal",
+  "duration": "30 mins",
+  "steps": [
+   "Freestyle laps",
+   "Backstroke alternates",
+   "Pull buoy use",
+   "Cool down"
+  ],
+  "video": "https://youtu.be/pFN2n7CRqhw"
+ },
+ {
+  "name": "Water Aerobics",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "normal",
+  "duration": "30 mins",
+  "steps": [
+   "Aqua jogging",
+   "Leg lifts",
+   "Arm circles",
+   "Noodle use"
+  ],
+  "video": null
+ },
+ {
+  "name": "Resistance Bands",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "normal",
+  "duration": "20 mins",
+  "steps": [
+   "Seated rows",
+   "Bicep curls",
+   "Lateral raises",
+   "2x12 reps"
+  ],
+  "video": "https://youtube.com/shorts/9I4qtfZzw-U?si=gtZy9S5pqQ_RVvcn"
+ },
+ {
+  "name": "Chair Yoga",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "normal",
+  "duration": "25 mins",
+  "steps": [
+   "Sun salutations",
+   "Neck stretches",
+   "Spinal twists",
+   "Relaxation"
+  ],
+  "video": "https://youtu.be/4ZpkRAcgws4"
+ },
+ {
+  "name": "Walking Club",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "normal",
+  "duration": "40 mins",
+  "steps": [
+   "Group pace",
+   "Flat paths",
+   "Social interaction",
+   "Stretching"
+  ],
+  "video": "https://youtu.be/yQeeOQb1Yq4?si=sSojKzOgPgG2X43k"
+ },
+ {
+  "name": "Tai Chi",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "normal",
+  "duration": "30 mins",
+  "steps": [
+   "Follow instructor",
+   "Slow movements",
+   "Balance focus",
+   "Mindful breathing"
+  ],
+  "video": "https://youtu.be/-CJf7bVR2qs?si=JarkP1uKfK8eLT1O"
+ },
+ {
+  "name": "Gardening",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "normal",
+  "duration": "45 mins",
+  "steps": [
+   "Knee pad use",
+   "Task rotation",
+   "Proper lifting",
+   "Frequent breaks"
+  ],
+  "video": "https://youtube.com/shorts/HdzskAEH7lk?si=J5GP6PUs74RHzTiu"
+ },
+ {
+  "name": "Chair Aerobics",
+  "place": "indoor",
+  "age_group": "young",
+  "original_level": "high",
+  "duration": "25 mins",
+  "steps": [
+   "Seated marching",
+   "Arm pumps",
+   "Leg extensions",
+   "Torso twists"
+  ],
+  "video": "https://youtu.be/u_O0pZspYec?feature=shared"
+ },
+ {
+  "name": "Gentle Cycling",
+  "place": "indoor",
+  "age_group": "young",
+  "original_level": "high",
+  "duration": "30 mins",
+  "steps": [
+   "Low resistance",
+   "Upright position",
+   "Paved paths",
+   "Frequent rests"
+  ],
+  "video": "https://youtu.be/0MLnC3bzXgQ?feature=shared"
+ },
+ {
+  "name": "Outdoor Yoga",
+  "place": "outdoor",
+  "age_group": "young",
+  "original_level": "high",
+  "duration": "20 mins",
+  "steps": [
+   "Sun salutations",
+   "Modified tree pose",
+   "Seated twists",
+   "Guided meditation"
+  ],
+  "video": "https://youtu.be/VaoV1PrYft4"
+ },
+ {
+  "name": "Seated Exercises",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "high",
+  "duration": "20 mins",
+  "steps": [
+   "Supported leg lifts",
+   "Arm circles",
+   "Ankle pumps",
+   "Neck stretches"
+  ],
+  "video": "https://youtu.be/BSnYWGqtPy8?feature=shared"
+ },
+ {
+  "name": "Resistance Bands",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "high",
+  "duration": "15 mins",
+  "steps": [
+   "Chest presses",
+   "Seated rows",
+   "Lateral pulls",
+   "1x10 reps"
+  ],
+  "video": "https://youtu.be/Bw1-oIu6Oi4?feature=shared"
+ },
+ {
+  "name": "Balance Training",
+  "place": "indoor",
+  "age_group": "medium",
+  "original_level": "high",
+  "duration": "10 mins",
+  "steps": [
+   "Chair-assisted stands",
+   "Heel-toe walking",
+   "Single-leg stance",
+   "Weight shifts"
+  ],
+  "video": "https://youtu.be/uth_9K3EmDI?feature=shared"
+ },
+ {
+  "name": "Park Walks",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "high",
+  "duration": "20 mins",
+  "steps": [
+   "Benches available",
+   "Flat paths",
+   "Assistive devices",
+   "2mph pace"
+  ],
+  "video": null
+ },
+ {
+  "name": "Gardening",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "high",
+  "duration": "30 mins",
+  "steps": [
+   "Raised beds",
+   "Sitting breaks",
+   "Light digging",
+   "Hydration"
+  ],
+  "video": null
+ },
+ {
+  "name": "Stretching",
+  "place": "outdoor",
+  "age_group": "medium",
+  "original_level": "high",
+  "duration": "15 mins",
+  "steps": [
+   "Calf stretches",
+   "Shoulder opener",
+   "Seated hamstring",
+   "Deep breathing"
+  ],
+  "video": "https://youtu.be/sTANio_2E0Q"
+ },
+ {
+  "name": "Arm Exercises",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "high",
+  "duration": "10 mins",
+  "steps": [
+   "Shoulder rolls",
+   "Wrist circles",
+   "No-weight curls",
+   "Light overhead press"
+  ],
+  "video": "https://youtu.be/IC8SfzaG8_A?feature=shared"
+ },
+ {
+  "name": "Leg Lifts",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "high",
+  "duration": "8 mins",
+  "steps": [
+   "Seated extensions",
+   "Ankle pumps",
+   "Knee marches",
+   "2x5 reps"
+  ],
+  "video": "https://youtu.be/NbYTSPqq1R4?feature=shared"
+ },
+ {
+  "name": "Breathing Drills",
+  "place": "indoor",
+  "age_group": "older",
+  "original_level": "high",
+  "duration": "10 mins",
+  "steps": [
+   "Pursed-lip breathing",
+   "Diaphragmatic focus",
+   "4-7-8 technique",
+   "Guided relaxation"
+  ],
+  "video": null
+ },
+ {
+  "name": "Supervised Walk",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "high",
+  "duration": "15 mins",
+  "steps": [
+   "Caregiver alongside",
+   "Flat surface",
+   "Assistive device",
+   "Frequent rests"
+  ],
+  "video": "https://youtu.be/1_78DMfC1cw?feature=shared"
+ },
+ {
+  "name": "Porch Exercises",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "high",
+  "duration": "10 mins",
+  "steps": [
+   "Seated marching",
+   "Arm circles",
+   "Neck stretches",
+   "Ankle rotations"
+  ],
+  "video": "https://youtu.be/mHuO3pbOrk4?feature=shared"
+ },
+ {
+  "name": "Sunlight Exposure",
+  "place": "outdoor",
+  "age_group": "older",
+  "original_level": "high",
+  "duration": "20 mins",
+  "steps": [
+   "Morning light",
+   "Gentle stretching",
+   "Vitamin D synthesis",
+   "Hydration"
+  ],
+  "video": null
+ }
+]

@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.pytest_cache/
+data/HUPA*
+*.zip
+reports/predictions.csv

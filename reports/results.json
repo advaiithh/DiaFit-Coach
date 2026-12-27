@@ -1,0 +1,499 @@
+{
+ "counts": {
+  "people": 23,
+  "bouts": 1125,
+  "lows": 200,
+  "low_rate": 0.17777777777777778,
+  "people_with_a_low": 19,
+  "largest_person_share": 0.5671111111111111,
+  "lows_starting_after_activity": 0.625,
+  "rest_moments": 38508,
+  "bouts_dropped": {
+   "history_or_gap": 190,
+   "already_low": 57
+  },
+  "per_person": {
+   "HUPA0001P": {
+    "size": 8,
+    "sum": 0
+   },
+   "HUPA0002P": {
+    "size": 12,
+    "sum": 3
+   },
+   "HUPA0003P": {
+    "size": 6,
+    "sum": 1
+   },
+   "HUPA0004P": {
+    "size": 4,
+    "sum": 1
+   },
+   "HUPA0005P": {
+    "size": 4,
+    "sum": 0
+   },
+   "HUPA0006P": {
+    "size": 11,
+    "sum": 3
+   },
+   "HUPA0007P": {
+    "size": 23,
+    "sum": 7
+   },
+   "HUPA0011P": {
+    "size": 23,
+    "sum": 4
+   },
+   "HUPA0014P": {
+    "size": 15,
+    "sum": 3
+   },
+   "HUPA0015P": {
+    "size": 21,
+    "sum": 1
+   },
+   "HUPA0016P": {
+    "size": 18,
+    "sum": 3
+   },
+   "HUPA0017P": {
+    "size": 7,
+    "sum": 1
+   },
+   "HUPA0018P": {
+    "size": 7,
+    "sum": 3
+   },
+   "HUPA0019P": {
+    "size": 35,
+    "sum": 7
+   },
+   "HUPA0020P": {
+    "size": 7,
+    "sum": 1
+   },
+   "HUPA0021P": {
+    "size": 10,
+    "sum": 2
+   },
+   "HUPA0022P": {
+    "size": 12,
+    "sum": 0
+   },
+   "HUPA0023P": {
+    "size": 5,
+    "sum": 0
+   },
+   "HUPA0024P": {
+    "size": 10,
+    "sum": 1
+   },
+   "HUPA0025P": {
+    "size": 5,
+    "sum": 1
+   },
+   "HUPA0026P": {
+    "size": 161,
+    "sum": 21
+   },
+   "HUPA0027P": {
+    "size": 638,
+    "sum": 127
+   },
+   "HUPA0028P": {
+    "size": 83,
+    "sum": 10
+   }
+  }
+ },
+ "models": {
+  "3-input logistic (baseline)": {
+   "roc_auc": 0.7893375921742358,
+   "roc_auc_ci": [
+    0.7441420816401597,
+    0.8290532492320373
+   ],
+   "roc_auc_unweighted": 0.7533702702702703,
+   "roc_auc_short_records_only": 0.8052594171997157,
+   "pr_auc": 0.4697493751326769,
+   "base_rate": 0.16615636629098163,
+   "brier": 0.11438935093822526,
+   "brier_base_rate": 0.13854842823195876,
+   "answered": 0.8118300184299582,
+   "lows_called_low_risk": 0.15375706760815439,
+   "lows_called_high_risk": 0.5673219191567995,
+   "low_rate_when_low_risk": 0.04708293543464403,
+   "low_rate_when_high_risk": 0.3501391788468492,
+   "low_rate_when_not_sure": 0.24629062326863974,
+   "auc_gain_vs_baseline_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "2-input logistic (shipped)": {
+   "roc_auc": 0.7987643449182885,
+   "roc_auc_ci": [
+    0.7543279995522739,
+    0.8394176866446206
+   ],
+   "roc_auc_unweighted": 0.7617324324324324,
+   "roc_auc_short_records_only": 0.8154465766406066,
+   "pr_auc": 0.492698411384199,
+   "base_rate": 0.16615636629098163,
+   "brier": 0.1124587913814388,
+   "brier_base_rate": 0.13854842823195876,
+   "answered": 0.8113226494476656,
+   "lows_called_low_risk": 0.15545051204978566,
+   "lows_called_high_risk": 0.5768127106318912,
+   "low_rate_when_low_risk": 0.04715064795070062,
+   "low_rate_when_high_risk": 0.36369113544113124,
+   "low_rate_when_not_sure": 0.23577906893138686,
+   "auc_gain_vs_baseline_ci": [
+    0.0028498239716878153,
+    0.019933629009533875
+   ]
+  },
+  "3-input logistic + rest": {
+   "roc_auc": 0.7941325988850145,
+   "roc_auc_ci": [
+    0.7494183330592489,
+    0.8391476894647065
+   ],
+   "roc_auc_unweighted": 0.7648513513513513,
+   "roc_auc_short_records_only": 0.8052594171997157,
+   "pr_auc": 0.4378777468375941,
+   "base_rate": 0.16615636629098163,
+   "brier": 0.11614109125626472,
+   "brier_base_rate": 0.13854842823195876,
+   "answered": 0.7986932655009285,
+   "lows_called_low_risk": 0.17121097789327128,
+   "lows_called_high_risk": 0.6002740614836811,
+   "low_rate_when_low_risk": 0.05335461936210075,
+   "low_rate_when_high_risk": 0.3756520786869036,
+   "low_rate_when_not_sure": 0.18861373711482796,
+   "auc_gain_vs_baseline_ci": [
+    -0.012914692251746157,
+    0.02243584752020214
+   ]
+  },
+  "XGBoost, app inputs, bouts only": {
+   "roc_auc": 0.7520594882488725,
+   "roc_auc_ci": [
+    0.6955971465181796,
+    0.7966188767577419
+   ],
+   "roc_auc_unweighted": 0.7346405405405406,
+   "roc_auc_short_records_only": 0.7570480928689883,
+   "pr_auc": 0.37803956537776817,
+   "base_rate": 0.16615636629098163,
+   "brier": 0.12233611901032802,
+   "brier_base_rate": 0.13854842823195876,
+   "answered": 0.7837921172356107,
+   "lows_called_low_risk": 0.21766101567358545,
+   "lows_called_high_risk": 0.5623598454338308,
+   "low_rate_when_low_risk": 0.0683933370582886,
+   "low_rate_when_high_risk": 0.36642809616534,
+   "low_rate_when_not_sure": 0.16905458723742256,
+   "auc_gain_vs_baseline_ci": [
+    -0.07606279836168553,
+    -0.01114814164574883
+   ]
+  },
+  "XGBoost, 3 inputs + rest": {
+   "roc_auc": 0.784006886092498,
+   "roc_auc_ci": [
+    0.7369324980202456,
+    0.8255833001827362
+   ],
+   "roc_auc_unweighted": 0.7613675675675675,
+   "roc_auc_short_records_only": 0.7930585169391139,
+   "pr_auc": 0.4748004981469888,
+   "base_rate": 0.16615636629098163,
+   "brier": 0.11378477502518904,
+   "brier_base_rate": 0.13854842823195876,
+   "answered": 0.7852514462092239,
+   "lows_called_low_risk": 0.18179393385318712,
+   "lows_called_high_risk": 0.596855018592033,
+   "low_rate_when_low_risk": 0.057836189717582,
+   "low_rate_when_high_risk": 0.3771064350208434,
+   "low_rate_when_not_sure": 0.17126488205474577,
+   "auc_gain_vs_baseline_ci": [
+    -0.0254408498166427,
+    0.017583311237656062
+   ]
+  },
+  "XGBoost, app inputs + rest": {
+   "roc_auc": 0.7958667903949923,
+   "roc_auc_ci": [
+    0.7527914989773152,
+    0.8358085295522633
+   ],
+   "roc_auc_unweighted": 0.763718918918919,
+   "roc_auc_short_records_only": 0.8052594171997157,
+   "pr_auc": 0.45070680081738207,
+   "base_rate": 0.16615636629098163,
+   "brier": 0.11614495524978417,
+   "brier_base_rate": 0.13854842823195876,
+   "answered": 0.8354562707903044,
+   "lows_called_low_risk": 0.16088882666803694,
+   "lows_called_high_risk": 0.5653348014385815,
+   "low_rate_when_low_risk": 0.0467273253028156,
+   "low_rate_when_high_risk": 0.3566802345018973,
+   "low_rate_when_not_sure": 0.2764595609241381,
+   "auc_gain_vs_baseline_ci": [
+    -0.01892094544423629,
+    0.02889585463014894
+   ]
+  },
+  "XGBoost, all inputs + rest": {
+   "roc_auc": 0.8027142157352443,
+   "roc_auc_ci": [
+    0.7574544807751266,
+    0.8416693247386307
+   ],
+   "roc_auc_unweighted": 0.7685297297297298,
+   "roc_auc_short_records_only": 0.8091684434968017,
+   "pr_auc": 0.44639617309716706,
+   "base_rate": 0.16615636629098163,
+   "brier": 0.11582488528765825,
+   "brier_base_rate": 0.13854842823195876,
+   "answered": 0.8230731153060579,
+   "lows_called_low_risk": 0.1511358013912243,
+   "lows_called_high_risk": 0.5679231991136066,
+   "low_rate_when_low_risk": 0.04514857929435344,
+   "low_rate_when_high_risk": 0.35360718593848783,
+   "low_rate_when_not_sure": 0.26383856641699005,
+   "auc_gain_vs_baseline_ci": [
+    -0.01577816217203247,
+    0.03997327767758962
+   ]
+  }
+ },
+ "personalisation": {
+  "everyone": [
+   {
+    "days": 0,
+    "people": 22,
+    "test_bouts": 952,
+    "test_lows": 169,
+    "roc_auc": 0.7748248251314892,
+    "brier": 0.11605810993167574,
+    "brier_change_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "days": 3,
+    "people": 22,
+    "test_bouts": 952,
+    "test_lows": 169,
+    "roc_auc": 0.7779234163400401,
+    "brier": 0.11750590407254391,
+    "brier_change_ci": [
+     -0.007186413033860758,
+     0.008011999244061204
+    ]
+   },
+   {
+    "days": 7,
+    "people": 22,
+    "test_bouts": 952,
+    "test_lows": 169,
+    "roc_auc": 0.7477269289480346,
+    "brier": 0.11952953998742748,
+    "brier_change_ci": [
+     -0.006654102997826091,
+     0.009920783701238027
+    ]
+   }
+  ],
+  "HUPA0026P": [
+   {
+    "days": 0,
+    "people": 1,
+    "test_bouts": 95,
+    "test_lows": 11,
+    "roc_auc": 0.7911255411255407,
+    "brier": 0.08995507316188965,
+    "brier_change_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "days": 7,
+    "people": 1,
+    "test_bouts": 95,
+    "test_lows": 11,
+    "roc_auc": 0.7662337662337657,
+    "brier": 0.0938157739509821,
+    "brier_change_ci": [
+     -0.0013570588549250062,
+     0.0074563191091403915
+    ]
+   },
+   {
+    "days": 14,
+    "people": 1,
+    "test_bouts": 95,
+    "test_lows": 11,
+    "roc_auc": 0.7922077922077918,
+    "brier": 0.08860954312375266,
+    "brier_change_ci": [
+     -0.008334713321888702,
+     0.0035868506716935514
+    ]
+   },
+   {
+    "days": 28,
+    "people": 1,
+    "test_bouts": 95,
+    "test_lows": 11,
+    "roc_auc": 0.86038961038961,
+    "brier": 0.08127470122083943,
+    "brier_change_ci": [
+     -0.01561718925145631,
+     -0.00205391137433659
+    ]
+   },
+   {
+    "days": 56,
+    "people": 1,
+    "test_bouts": 95,
+    "test_lows": 11,
+    "roc_auc": 0.8712121212121209,
+    "brier": 0.07754068609895634,
+    "brier_change_ci": [
+     -0.029636148723372252,
+     0.004430534942323515
+    ]
+   }
+  ],
+  "HUPA0027P": [
+   {
+    "days": 0,
+    "people": 1,
+    "test_bouts": 573,
+    "test_lows": 106,
+    "roc_auc": 0.7204355379580624,
+    "brier": 0.13935225086903624,
+    "brier_change_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "days": 7,
+    "people": 1,
+    "test_bouts": 573,
+    "test_lows": 106,
+    "roc_auc": 0.7001131267423539,
+    "brier": 0.14031873893470195,
+    "brier_change_ci": [
+     -0.0025618126547674687,
+     0.004530251838372894
+    ]
+   },
+   {
+    "days": 14,
+    "people": 1,
+    "test_bouts": 573,
+    "test_lows": 106,
+    "roc_auc": 0.6758514807482526,
+    "brier": 0.14880099651330425,
+    "brier_change_ci": [
+     0.003566666196192717,
+     0.015528046089692238
+    ]
+   },
+   {
+    "days": 28,
+    "people": 1,
+    "test_bouts": 573,
+    "test_lows": 106,
+    "roc_auc": 0.668134620823401,
+    "brier": 0.14672084582518966,
+    "brier_change_ci": [
+     0.0011367796483052954,
+     0.013706192567907642
+    ]
+   },
+   {
+    "days": 56,
+    "people": 1,
+    "test_bouts": 573,
+    "test_lows": 106,
+    "roc_auc": 0.7114864045897136,
+    "brier": 0.14069022345214616,
+    "brier_change_ci": [
+     -0.004536959669973575,
+     0.007441943533981596
+    ]
+   }
+  ],
+  "HUPA0028P": [
+   {
+    "days": 0,
+    "people": 1,
+    "test_bouts": 23,
+    "test_lows": 2,
+    "roc_auc": 0.6904761904761905,
+    "brier": 0.09082845268042601,
+    "brier_change_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "days": 7,
+    "people": 1,
+    "test_bouts": 23,
+    "test_lows": 2,
+    "roc_auc": 0.7142857142857142,
+    "brier": 0.09705754291426653,
+    "brier_change_ci": [
+     -0.004719617581070142,
+     0.01866451115973709
+    ]
+   },
+   {
+    "days": 14,
+    "people": 1,
+    "test_bouts": 23,
+    "test_lows": 2,
+    "roc_auc": 0.5,
+    "brier": 0.10892308352875635,
+    "brier_change_ci": [
+     0.011556724344307026,
+     0.02657911312667729
+    ]
+   },
+   {
+    "days": 28,
+    "people": 1,
+    "test_bouts": 23,
+    "test_lows": 2,
+    "roc_auc": 0.5952380952380952,
+    "brier": 0.10430676523630887,
+    "brier_change_ci": [
+     0.004869700749012346,
+     0.02617990835450816
+    ]
+   },
+   {
+    "days": 56,
+    "people": 1,
+    "test_bouts": 23,
+    "test_lows": 2,
+    "roc_auc": 0.5238095238095238,
+    "brier": 0.10396131029412804,
+    "brier_change_ci": [
+     0.006996339902308621,
+     0.01982724057158582
+    ]
+   }
+  ]
+ }
+}
