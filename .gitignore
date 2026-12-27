@@ -4,3 +4,4 @@ __pycache__/
 data/HUPA*
 *.zip
 reports/predictions.csv
+*.joblib
