@@ -1,8 +1,21 @@
 import re
 import streamlit as st
-from diafit import ui
+from diafit import dot, ui, widgets
 
 S = st.session_state
+if S.get("playing"):
+    e = S.playing
+    st.title(e["name"])
+    m = re.match(r"(\d+) min", e["duration"])
+    widgets.player(e["name"], e["steps"], int(m[1]) if m else 0, dot.uri("calm", S.motion), dot.uri("proud", S.motion), S.motion)
+    st.warning("Stop if you feel shaky, sweaty, dizzy or confused, and check your glucose.", icon=":material/warning:")
+    if S.session:
+        st.page_link("views/track.py", label="Add a glucose reading in Track", icon=":material/timer:")
+    if st.button("Back to all activities", icon=":material/arrow_back:"):
+        S.playing = None
+        st.rerun()
+    st.stop()
+
 st.title("Find an activity")
 st.write("Pick something you like, then check your glucose before you start. The model does not rank activities.")
 a, b, c = st.columns(3)
@@ -27,8 +40,11 @@ for e in hits:
     with st.expander(f"**{e['name']}**, {e['duration']}"):
         st.markdown("\n".join(f"{i}. {s}" for i, s in enumerate(e["steps"], 1)))
         with st.container(horizontal=True):
-            if st.button("Choose this", key=f"pick_{e['name']}", type="primary"):
-                S.activity = e["name"]
+            if st.button("Check my glucose first", key=f"pick_{e['name']}", type="primary"):
+                S.activity, S.step = e["name"], 1
                 st.switch_page("views/check.py")
+            if st.button("Show me step by step", key=f"play_{e['name']}", icon=":material/play_arrow:"):
+                S.playing = e
+                st.rerun()
             if e["video"]:
                 st.link_button("Watch video", e["video"], icon=":material/play_circle:")

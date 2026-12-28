@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import streamlit as st
+from . import dot
 from .deploy import Deployed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,8 @@ def colours():
 
 def init():
     for k, v in {"unit": MGDL, "glucose": 130.0, "trend": 0.0, "activity": None, "session": None, "journal": [],
-                 "sensor": None, "sensor_is_example": False}.items():
+                 "sensor": None, "sensor_is_example": False, "size": "Normal", "guided": True, "motion": True, "sound": True,
+                 "welcomed": False, "checks": 0, "readings": 0, "practice": 0, "step": 1, "loaded": False, "wipe": False}.items():
         st.session_state.setdefault(k, v)
 
 
@@ -64,27 +66,44 @@ def dots(p):
     def block(count, fill, cls=""):
         dot = f'<div class="{cls}" style="aspect-ratio:1;border-radius:50%;background:{fill}"></div>'
         return ('<div aria-hidden="true" style="display:grid;grid-template-columns:repeat(25,1fr);gap:4px 5px">' + dot * count + "</div>")
-    st.html(f"""<style>@media (prefers-reduced-motion: no-preference){{.drop{{animation:drop .45s ease-in both}}
+    st.html(f"""<style>@media (prefers-reduced-motion: {'no-preference' if st.session_state.motion else 'x'}){{.drop{{animation:drop .45s ease-in both}}
         @keyframes drop{{from{{transform:translateY(-40px);opacity:.2}}to{{transform:none;opacity:1}}}}}}</style>
         <div style="color:{c['muted']};margin-bottom:8px">{100 - n} stay above {show(70)}</div>{block(100 - n, c['dot'])}
         <div style="height:3px;background:{c['ink']};margin:9px 0"></div>{block(n, c['high risk'], 'drop')}
         <div style="color:{c['ink']};font-weight:700;margin-top:8px">{n} go low within 2 hours</div>""")
 
 
-def headline(decision, title, text):
+def face(mood, width=96):
+    return f'<img alt="" src="{dot.uri(mood, st.session_state.motion)}" style="width:{width}px;flex:none">'
+
+
+MOODS = {"low risk": "calm", "not sure": "thinking", "high risk": "worried"}
+
+
+def headline(decision, title, text, mood=None):
     c = colours()
-    st.html(f"""<div role="status" style="display:flex;gap:16px;align-items:flex-start;margin-bottom:4px">
-        <div aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:50%;background:{c[decision]};color:{c['bg']};
-        font-weight:700;font-size:26px;line-height:44px;text-align:center">{ICONS[decision]}</div>
-        <div><div style="font-size:1.75rem;font-weight:700;line-height:1.2;color:{c['ink']}">{title}</div>
+    st.html(f"""<div role="status" style="display:flex;gap:18px;align-items:center;margin-bottom:4px">{face(mood or MOODS[decision])}
+        <div><div style="font-size:1.75rem;font-weight:700;line-height:1.2;color:{c['ink']}"><span aria-hidden="true" style="display:inline-block;
+        width:1.25em;height:1.25em;line-height:1.25em;border-radius:50%;background:{c[decision]};color:{c['bg']};text-align:center;font-size:.8em;
+        margin-right:.4em">{ICONS[decision]}</span>{title}</div>
         <div style="margin-top:6px;line-height:1.5;color:{c['ink']}">{text}</div></div></div>""")
+
+
+def says(text, mood="hello", width=110):
+    """Dot with a speech bubble. Text must come from the app, not from a person."""
+    c = colours()
+    st.html(f"""<div style="display:flex;gap:14px;align-items:center">{face(mood, width)}<div style="background:{'#1a2f43' if c is DARK else '#eaf1f7'};
+        border-radius:4px 18px 18px 18px;padding:14px 18px;line-height:1.5;color:{c['ink']}">{text}</div></div>""")
+
+
+SCALE = {"Normal": 17, "Large": 21, "Extra large": 25}
 
 
 def style(chart, height=260):
     c = colours()
     return (chart.properties(height=height, background="transparent").configure_view(stroke=None)
             .configure_axis(labelColor=c["muted"], titleColor=c["muted"], gridColor=c["grid"], domainColor=c["grid"],
-                            tickColor=c["grid"], labelFontSize=13, titleFontSize=13, titleFontWeight="normal", labelFont="Atkinson",
+                            tickColor=c["grid"], labelFontSize=SCALE[st.session_state.size] - 4, titleFontSize=SCALE[st.session_state.size] - 4, titleFontWeight="normal", labelFont="Atkinson",
                             titleFont="Atkinson"))
 
 

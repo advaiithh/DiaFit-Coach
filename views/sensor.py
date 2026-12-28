@@ -44,6 +44,20 @@ if len(part) > 1500:
     part = part.iloc[::len(part) // 1500 + 1]
 ui.glucose_chart(part, "time", "Time", "T")
 
+if k["days"] >= 3:
+    st.subheader("Your usual day")
+    st.write("The line is your middle value at each hour. The band holds 8 out of 10 of your readings.")
+    import altair as alt
+    h = cgm.by_hour(d)
+    for col in ("low", "mid", "high"):
+        h[col] = h[col].map(ui.num)
+    x = alt.X("hour:Q", title="Hour of the day", scale=alt.Scale(domain=[0, 23]), axis=alt.Axis(values=[0, 3, 6, 9, 12, 15, 18, 21], format="02d", grid=False))
+    tip = [alt.Tooltip("hour:Q", title="Hour"), alt.Tooltip("mid:Q", title="Middle"), alt.Tooltip("low:Q", title="8 in 10 from"), alt.Tooltip("high:Q", title="to")]
+    band = alt.Chart(h).mark_area(color=C["line"], opacity=.2).encode(x=x, y=alt.Y("low:Q", title=f"Glucose ({S.unit})", scale=alt.Scale(domain=[0, max(h["high"].max() * 1.05, ui.num(200))])), y2="high:Q", tooltip=tip)
+    mid = alt.Chart(h).mark_line(color=C["line"], strokeWidth=3).encode(x=x, y="mid:Q", tooltip=tip)
+    rule = alt.Chart({"values": [{"y": ui.num(70)}]}).mark_rule(color=C["high risk"], strokeWidth=2).encode(y="y:Q")
+    st.altair_chart(ui.style(band + mid + rule, 260), theme=None, width="stretch")
+
 g, t, when = cgm.latest(d)
 st.subheader("Use your last reading")
 st.write(f"**{ui.show(g)}**" + (f", {ui.trend_word(t)}," if t is not None else ",") + f" recorded {when:%d %B %Y at %H:%M}.")
@@ -53,6 +67,7 @@ if a.button("Use it in Check", type="primary", width="stretch"):
     S.glucose = g
     if t is not None:
         S.trend = max(-3.0, min(3.0, t))
+    S.step = 3 if t is not None else 2
     st.switch_page("views/check.py")
 if b.button("Remove this data", width="stretch"):
     S.sensor = None

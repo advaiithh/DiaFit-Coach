@@ -8,21 +8,28 @@ people with type 1 diabetes.
 > Student research demo, not a medical device. It gives no insulin or food advice. It has not been tested on type 2
 > diabetes, on children, or by clinicians.
 
-![The Check page](docs/check.png)
+![The answer screen](docs/check.png)
+
+![Tracking the next 2 hours](docs/track.png)
 
 ## What the app does
 
 | Page | What it is for |
 |---|---|
-| **Check** | Enter glucose and trend (arrow, or two readings). See the answer as 100 dots, the reasons, and how risk changes with other starts |
-| **Track** | A 2-hour timer with 15-minute check reminders, a glucose chart and a warning if a reading is low |
-| **Journal** | Saved activities, with the lows the model expected against the lows that happened. Download and reopen as CSV |
-| **Sensor data** | Open a LibreView, Dexcom Clarity or simple CSV export: time in range, low count, chart, send last reading to Check |
-| **Exercises** | Search and filter by place, age and time, then go straight to Check |
+| **Check** | One question per screen: turn the glucose dial, tap your trend arrow, see the answer as 100 dots. Everything on one page is also available |
+| **Track** | Dot runs a 2-hour track. A sound and message ask you to check every 15 minutes, and a low reading gives a warning |
+| **Exercises** | Search by place, age and time, then follow steps with a timer |
+| **Journal** | Expected lows against real lows, badges for checking, and a printable report for a care team |
+| **Sensor data** | LibreView, Dexcom Clarity or simple CSV files: time in range, usual day, low count |
+| **Practice** | A five-round game: guess how many of 100 starts go low |
 | **How it works** | Scores, mistakes and limits in plain language |
+| **Settings** | Text size, unit, sound, animations, delete all data |
 
-It works in mg/dL and mmol/L, in light and dark mode, and on phones. Nothing is stored on the server: the journal lives in the
-open page until it is downloaded. Reminders only show while the page is open.
+Built to be easy at any age: three text sizes, large buttons, read-aloud, plain words, no meaning carried by colour alone, and
+animations that respect the device setting and can be switched off. Studies of older adults using diabetes apps found that
+[unclear functions, menus and small text](https://pmc.ncbi.nlm.nih.gov/articles/PMC4376102) were the main barriers.
+
+The journal, settings and a running activity are kept in the browser on that device. Reminders work only while the page is open.
 
 ## Results
 
@@ -94,7 +101,8 @@ python -m pytest -q
 | Path | Purpose |
 |---|---|
 | `app.py`, `views/` | Streamlit app, one file per page |
-| `diafit/ui.py`, `cgm.py`, `journal.py` | Shared interface pieces, sensor file reader, journal |
+| `diafit/ui.py`, `widgets.py`, `dot.py` | Shared interface, browser components (dial, track, player, saving), the character |
+| `diafit/cgm.py`, `journal.py`, `report.py`, `saved.py` | Sensor files, journal, printable report, checks on saved data |
 | `diafit/data.py`, `features.py` | Cleaning, activity detection, inputs and labels |
 | `diafit/model.py` | Baseline, XGBoost, calibration, "not sure" rule |
 | `diafit/evaluate.py` | Unseen-person testing, intervals, personalisation study |

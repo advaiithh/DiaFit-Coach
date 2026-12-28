@@ -34,3 +34,9 @@ def track_record(entries):
     missed = sum(e["outcome"] == "went low" and e["answer"] == "low risk" for e in known)
     return {"known": len(known), "expected": sum(float(e["risk"]) for e in known),
             "happened": sum(e["outcome"] == "went low" for e in known), "missed": missed, "enough": len(known) >= ENOUGH}
+
+
+def badges(s):
+    return [("First check", s["checks"], 1, "Check before an activity"), ("Careful eyes", s["readings"], 10, "Add 10 readings while tracking"),
+            ("Full story", sum(e["outcome"] != "unknown" for e in s["journal"]), 5, "Save 5 activities with a result"),
+            ("Quick learner", s["practice"], 5, "Play 5 practice rounds")]

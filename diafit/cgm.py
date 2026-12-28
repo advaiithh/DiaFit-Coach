@@ -59,6 +59,11 @@ def summary(df):
             "share": {n: float(((g >= a) & (g < b)).mean()) for n, a, b in RANGES}}
 
 
+def by_hour(df):
+    g = df.groupby(df["time"].dt.hour)["glucose"]
+    return pd.DataFrame({"low": g.quantile(.1), "mid": g.median(), "high": g.quantile(.9)}).rename_axis("hour").reset_index()
+
+
 def latest(df):
     """Last reading and its trend in mg/dL per minute, or None when there is no reading 10 to 20 min earlier."""
     end = df.iloc[-1]

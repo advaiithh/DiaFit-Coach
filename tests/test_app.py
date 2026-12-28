@@ -3,15 +3,15 @@ from pathlib import Path
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
-from diafit import cgm, journal
+from diafit import cgm, journal, report, saved
 
 APP = str(Path(__file__).parents[1] / "app.py")
-PAGES = ["check", "track", "journal", "sensor", "exercises", "how"]
+PAGES = ["check", "track", "journal", "sensor", "exercises", "how", "practice", "settings"]
 
 
 def open_page(name="check", **state):
     at = AppTest.from_file(APP, default_timeout=20)
-    for k, v in state.items():
+    for k, v in {"welcomed": True, "guided": False, **state}.items():
         at.session_state[k] = v
     at.run()
     if name != "check":
@@ -89,8 +89,8 @@ def test_low_reading_while_tracking_tells_you_to_stop():
 
 def test_choose_exercise_reaches_check():
     at = open_page("exercises")
-    press(at, "Choose this")
-    assert at.session_state["activity"]
+    press(at, "Check my glucose first")
+    assert at.session_state["activity"] and at.session_state["step"] == 1
 
 
 def test_journal_round_trip_and_record():
@@ -123,3 +123,65 @@ def test_low_episodes_are_counted_once():
 def test_dots_match_the_estimate():
     html = page_html(open_page(glucose=130.0))
     assert html.count("aspect-ratio") == 100 and html.count('class="drop"') == 20 and "<svg" not in html
+
+
+def test_guided_flow_one_question_at_a_time():
+    at = open_page(welcomed=False, guided=True, glucose=100.0)
+    press(at, "Start")
+    assert "What is your glucose now?" in at.title[0].value
+    press(at, "Next")
+    press(at, "↘ Falling")
+    assert "Higher risk" in page_html(at) and at.session_state["trend"] == -1.5
+    press(at, "Track the next 2 hours")
+    assert at.session_state["session"]["glucose"] == 100 and at.session_state["checks"] == 1
+
+
+@pytest.mark.parametrize("glucose,says", [(60.0, "already low"), (350.0, "Too high")])
+def test_guided_safety_rules(glucose, says):
+    at = open_page(guided=True, step=3, glucose=glucose)
+    assert says in page_html(at) and not any("Track" in b.label for b in at.button)
+
+
+def test_practice_game_reaches_a_score():
+    at = open_page("practice")
+    for i in range(5):
+        q = at.session_state["quiz"]
+        assert q["p"] in q["options"] and len(set(q["options"])) == 3
+        press(at, f"About {q['p']}")
+        press(at, "Next round" if i < 4 else "See my score")
+    assert "5 of 5" in page_html(at) and at.session_state["practice"] == 5
+
+
+def test_exercise_player_opens_and_closes():
+    at = open_page("exercises")
+    press(at, "Show me step by step")
+    assert at.title[0].value == at.session_state["playing"]["name"]
+    press(at, "Back to all activities")
+    assert at.title[0].value == "Find an activity"
+
+
+def state(**k):
+    return {"unit": "mmol/L", "size": "Large", "guided": False, "motion": True, "sound": False, "welcomed": True, "checks": 2, "readings": 3,
+            "practice": 1, "journal": [entry()], "session": session(10), **k}
+
+
+def test_saved_state_round_trip():
+    s = state()
+    back = saved.load(saved.dump(s))
+    assert back["size"] == "Large" and back["guided"] is False and back["checks"] == 2
+    assert back["journal"][0]["activity"] == "Yoga" and back["session"]["readings"] == [(0, 160.0)]
+
+
+@pytest.mark.parametrize("text", ["", "null", "[]", "{bad", '{"settings":{"size":"<b>","unit":5,"guided":"yes"},"journal":[{"a":1}],"session":{"start":"x"},"counts":{"checks":-4}}'])
+def test_damaged_saved_state_is_ignored(text):
+    back = saved.load(text)
+    assert not ({"size", "unit", "guided", "checks", "journal"} & set(back)) and not back.get("session")
+
+
+def test_old_running_activity_is_dropped():
+    assert saved.load(saved.dump(state(session=session(60 * 30))))["session"] is None
+
+
+def test_report_escapes_text_and_uses_unit():
+    html = report.build([entry(note="<script>x</script>")], cgm.example(), lambda g: f"{g:.0f} mg/dL").decode()
+    assert "<script>" not in html and "&lt;script&gt;" in html and "150 mg/dL" in html

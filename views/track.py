@@ -2,7 +2,7 @@ import time
 from datetime import datetime
 import pandas as pd
 import streamlit as st
-from diafit import ui
+from diafit import dot, ui, widgets
 
 S = st.session_state
 st.title("Track the next 2 hours")
@@ -14,21 +14,10 @@ if not S.session:
 s = S.session
 
 
-@st.fragment(run_every=20)
-def clock():
-    m = (time.time() - s["start"]) / 60
-    since = m - max(t for t, _ in s["readings"])
-    st.progress(min(1.0, m / 120), text=f"**{s['activity']}**: {int(min(m, 120))} of 120 minutes")
-    if m >= 120:
-        st.success("The 2 hours are over. Save what happened below.", icon=":material/check:")
-    elif since >= 15:
-        st.warning(f"Your last reading was {int(since)} minutes ago. Check your glucose and add it.", icon=":material/notifications:")
-    else:
-        st.info(f"Next check in {max(1, round(15 - since))} minutes.", icon=":material/schedule:")
-
-
-clock()
-st.caption("This page only reminds you while it is open. Keep your sensor's own low alarm on.")
+st.write(f"**{s['activity']}**, started at {ui.show(s['glucose'])}")
+widgets.track(time.time() - s["start"], max(t for t, _ in s["readings"]), [[t, g < 70] for t, g in s["readings"]], dot.uri("calm", False),
+              S.motion, S.sound, ui.colours()["high risk"], str(s["start"]))
+st.caption("Reminders only work while this page is open. Keep your sensor's own low alarm on.")
 
 if s["readings"][-1][1] < 70:
     ui.headline("high risk", "You are low now", "Stop and treat the low the way your care plan says. Check again after treating it.")
@@ -37,6 +26,7 @@ with st.form("reading", clear_on_submit=False):
     a, b = st.columns([3, 1], vertical_alignment="bottom")
     g = ui.glucose_input("Glucose now", s["readings"][-1][1], "reading", a)
     if b.form_submit_button("Add reading", type="primary", width="stretch"):
+        S.readings += 1
         s["readings"].append((round((time.time() - s["start"]) / 60, 1), g))
         st.rerun()
 
@@ -62,7 +52,7 @@ with st.form("finish"):
             S.journal.append({"date": datetime.fromtimestamp(s["start"]).strftime("%Y-%m-%d %H:%M"), "activity": s["activity"],
                               "glucose_mg_dl": round(s["glucose"]), "trend_mg_dl_min": round(s["trend"], 2), "risk": round(s["risk"], 3),
                               "answer": s["answer"], "outcome": outcome, "lowest_mg_dl": round(d["glucose"].min()), "note": note})
-            S.session = None
+            S.session, S.just_saved = None, True
             st.switch_page("views/journal.py")
 if st.button("Stop without saving", type="tertiary"):
     S.session = None
