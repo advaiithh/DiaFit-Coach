@@ -1,0 +1,38 @@
+[server]
+enableStaticServing = true
+maxUploadSize = 25
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "Atkinson"
+baseRadius = "6px"
+baseFontSize = 17
+
+[[theme.fontFaces]]
+family = "Atkinson"
+url = "app/static/atkinson-400.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Atkinson"
+url = "app/static/atkinson-700.woff2"
+weight = 700
+
+[theme.light]
+primaryColor = "#1d5fa8"
+backgroundColor = "#fbfdff"
+secondaryBackgroundColor = "#eaf1f7"
+textColor = "#14304a"
+borderColor = "#c5d3df"
+
+[theme.dark]
+primaryColor = "#6db0f2"
+backgroundColor = "#10202f"
+secondaryBackgroundColor = "#1a2f43"
+textColor = "#e8f0f7"
+borderColor = "#38516a"

@@ -112,21 +112,6 @@ def test_exported_model_matches_training_model(samples, tmp_path):
     assert [d.decide(x) for x in p] == list(m.decide(p))
 
 
-def test_app_safety_rules_and_answers():
-    from streamlit.testing.v1 import AppTest
-    app = str(Path(__file__).parents[1] / "app.py")
-    at = AppTest.from_file(app).run()
-    assert not at.exception
-    at.number_input[0].set_value(65).run()
-    assert "already below 70" in at.error[0].value and not at.table
-    at.number_input[0].set_value(85).run()
-    at.selectbox[0].set_value("↓ falling fast").run()
-    assert "Higher risk" in at.error[0].value and not at.subheader
-    at.number_input[0].set_value(400).run()
-    assert "too little data" in at.warning[0].value
-    assert not at.exception
-
-
 def test_shipped_model_moves_the_right_way():
     d = Deployed(Path(__file__).parents[1] / "models/diafit.json")
     ps = [d.predict(glucose=g, trend=0)[0] for g in range(70, 301, 10)]

@@ -8,6 +8,22 @@ people with type 1 diabetes.
 > Student research demo, not a medical device. It gives no insulin or food advice. It has not been tested on type 2
 > diabetes, on children, or by clinicians.
 
+![The Check page](docs/check.png)
+
+## What the app does
+
+| Page | What it is for |
+|---|---|
+| **Check** | Enter glucose and trend (arrow, or two readings). See the answer as 100 dots, the reasons, and how risk changes with other starts |
+| **Track** | A 2-hour timer with 15-minute check reminders, a glucose chart and a warning if a reading is low |
+| **Journal** | Saved activities, with the lows the model expected against the lows that happened. Download and reopen as CSV |
+| **Sensor data** | Open a LibreView, Dexcom Clarity or simple CSV export: time in range, low count, chart, send last reading to Check |
+| **Exercises** | Search and filter by place, age and time, then go straight to Check |
+| **How it works** | Scores, mistakes and limits in plain language |
+
+It works in mg/dL and mmol/L, in light and dark mode, and on phones. Nothing is stored on the server: the journal lives in the
+open page until it is downloaded. Reminders only show while the page is open.
+
 ## Results
 
 Tested on people the model had never seen: 1,125 activity bouts, 200 followed by a low, 23 people.
@@ -77,11 +93,12 @@ python -m pytest -q
 
 | Path | Purpose |
 |---|---|
-| `app.py` | Streamlit app with fixed safety rules in front of the model |
+| `app.py`, `views/` | Streamlit app, one file per page |
+| `diafit/ui.py`, `cgm.py`, `journal.py` | Shared interface pieces, sensor file reader, journal |
 | `diafit/data.py`, `features.py` | Cleaning, activity detection, inputs and labels |
 | `diafit/model.py` | Baseline, XGBoost, calibration, "not sure" rule |
 | `diafit/evaluate.py` | Unseen-person testing, intervals, personalisation study |
-| `diafit/deploy.py` | Shipped model as plain JSON |
+| `diafit/deploy.py` | Shipped model as plain JSON, with fixed safety rules in front of it |
 | `data/exercises.json` | The original app's exercise list, cleaned |
 | `tests/` | Includes checks that no input can see the future |
 
@@ -95,4 +112,6 @@ python -m pytest -q
 ## Credit
 
 Data: Hidalgo et al., *HUPA-UCM Diabetes Dataset*, Mendeley Data, 2024, DOI 10.17632/3hbcscwz44.1, CC BY 4.0.
+Sensor file reading was tested on small samples in the LibreView and Dexcom layouts, not on real exports.
+Font: Atkinson Hyperlegible Next, SIL Open Font License (`static/FONT-LICENSE.txt`).
 The original 2025 version of DiaFit Coach was a rule-based exercise planner; it is in this repository's git history.
